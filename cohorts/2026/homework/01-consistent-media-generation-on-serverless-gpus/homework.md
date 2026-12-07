@@ -43,19 +43,25 @@ Run on a preemptible (spot) GPU when you can: it's cheaper and leaves more of yo
 
 What is the creative idea behind your asset? Why did you choose this topic? Two or three sentences.
 
+My Answer: I'm making an anime-style fantasy RPG (planned for RPG Maker) and need portraits for my party members and NPCs. I generated 10 different characters, from heroes to villagers, in one shared anime art style, to test whether a serverless GPU can be my character-art pipeline and what one portrait costs at game scale.
+
 ### Question 2
 
 Which model did you use?
+
+My answer: Sana 1.6B
 
 ### Question 3
 
 Which modality?
 
-- Image
+- Image 
 - Video
 - Speech
 - Music
 - Other
+
+My answer: image
 
 ### Question 4
 
@@ -64,6 +70,8 @@ How did you run it?
 - Endpoint
 - DevLab
 - Job
+
+My answer: Endpoint
 
 ### Question 5
 
@@ -74,6 +82,8 @@ Which GPU did you run on?
 - H200
 - RTX PRO 6000
 - Other
+
+My answer: L40S
 
 ### Question 6
 
