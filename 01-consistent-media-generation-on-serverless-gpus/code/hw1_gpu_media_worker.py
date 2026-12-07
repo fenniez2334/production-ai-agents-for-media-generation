@@ -19,7 +19,7 @@ Run it from this folder, right after you click Create on the Endpoint (while it 
   --startup-s       instead of --created-at: seconds from Create to RUNNING, worked out yourself
   --api-price       optional: per-call API price for one image of the same model (USD),
                     to print the self-host breakeven
-  --prompts-file    optional: a text file with one prompt per line (10 lines)
+  --prompts-file    optional: one prompt per line, 10 lines (default: hw1/prompts.txt)
 
 The script waits until the model answers (that wait is the model load), then generates
 10 images one after another and writes runs/hw1/metrics.json. Stop the Endpoint afterwards!
@@ -37,23 +37,8 @@ import common
 from image import ImageGenerator
 from models import SANA
 
-# Ten variations of one idea. Replace them with your own creative idea.
-DEFAULT_PROMPTS = [
-    "Storybook watercolor illustration of a small red fox with round spectacles and a green scarf, "
-    f"{scene}, soft warm light, gentle colors, children's book style"
-    for scene in [
-        "reading a map on a snowy hill under the stars",
-        "sipping cocoa by a crackling fireplace",
-        "building a snowman with a carrot nose",
-        "ice skating on a frozen pond",
-        "decorating a tiny pine tree with lanterns",
-        "wrapping a gift with a red ribbon",
-        "sledding down a hill at sunset",
-        "looking through a brass telescope at the moon",
-        "baking gingerbread cookies in a cozy kitchen",
-        "sleeping in a burrow under a quilt of falling snow",
-    ]
-]
+# My 10 anime RPG characters (one prompt per line), built from hw1/npcs.csv.
+DEFAULT_PROMPTS_FILE = Path(__file__).resolve().parent / "hw1" / "prompts.txt"
 
 
 def parse_clock(text: str) -> datetime:
@@ -80,20 +65,20 @@ def main() -> None:
     parser.add_argument("--ready-s", type=float, default=None,
                         help="Override the measured model-load wait (e.g. if the Endpoint was already ready)")
     parser.add_argument("--api-price", type=float, default=None, help="Per-call API price per image, USD")
-    parser.add_argument("--prompts-file", type=Path, default=None)
+    parser.add_argument("--prompts-file", type=Path, default=DEFAULT_PROMPTS_FILE,
+                        help="One prompt per line, 10 lines (default: hw1/prompts.txt)")
     parser.add_argument("--seed", type=int, default=SANA.seed, help="Seed of the first image; +1 per image")
     parser.add_argument("--size", default=SANA.size)
     parser.add_argument("--gpu", default="L40S")
     parser.add_argument("--out", type=Path, default=Path("runs/hw1"))
     args = parser.parse_args()
 
-    prompts = (
-        [line.strip() for line in args.prompts_file.read_text(encoding="utf-8").splitlines() if line.strip()]
-        if args.prompts_file
-        else DEFAULT_PROMPTS
-    )
+    if not args.prompts_file.is_file():
+        raise SystemExit(f"Prompts file not found: {args.prompts_file}")
+    prompts = [line.strip() for line in args.prompts_file.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(prompts) != 10:
         raise SystemExit(f"Homework 1 asks for 10 assets in one run; got {len(prompts)} prompts")
+    print(f"Using {len(prompts)} prompts from {args.prompts_file}; first: {prompts[0][:60]}...")
     created_at = parse_clock(args.created_at) if args.created_at else None
     if created_at is None and args.startup_s == 0:
         print("Note: neither --created-at nor --startup-s given; the fixed cost will leave out the startup.")
