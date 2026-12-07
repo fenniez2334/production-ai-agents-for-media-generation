@@ -184,8 +184,9 @@ I wrote [`code/hw1_gpu_media_worker.py`](../01-consistent-media-generation-on-se
    cd 01-consistent-media-generation-on-serverless-gpus/code
    ```
    ```powershell
-   uv run python hw1_gpu_media_worker.py --price-per-hour 0.75 --startup-s 180
+   uv run python hw1_gpu_media_worker.py --prompts-file hw1/prompts.txt --price-per-hour 0.75 --startup-s 180
    ```
+   My idea: 10 anime RPG characters. Records are in `code/hw1/npcs.csv`, prompts in `code/hw1/prompts.txt` (one per line, shared style text at the end). Add `--size 1024x1024` for sharper portraits (slower); whichever size you choose, report the numbers from that run.
    Replace 0.75 and 180 with your own numbers. Add `--api-price <USD>` once you know the API price, or recompute later with the formula.
 5. **Stop the Endpoint** right away.
 6. **Find a per-call API price** for Sana (or the closest equivalent, if no service sells Sana), for example on fal.ai or Replicate. Write down the price and the date you read it. Breakeven = `ceil(F / (p − c))`. With a cheap, fast model like Sana, `p ≤ c` is possible, and then the answer is "never (0)".
@@ -194,11 +195,11 @@ I wrote [`code/hw1_gpu_media_worker.py`](../01-consistent-media-generation-on-se
 
 | Q | Question | My answer |
 |---|---|---|
-| 1 | Creative idea and why (2–3 sentences) | |
-| 2 | Model | `Efficient-Large-Model/Sana_1600M_1024px_diffusers` (if you use the script) |
+| 1 | Creative idea and why (2–3 sentences) | I'm making an anime-style fantasy RPG (planned for RPG Maker) and need portraits for my party members and NPCs. I generated 10 different characters, from heroes to villagers, in one shared anime art style, to test whether a serverless GPU can be my character-art pipeline and what one portrait costs at game scale. |
+| 2 | Model | Sana 1.6B (`Efficient-Large-Model/Sana_1600M_1024px_diffusers`), deployed from the Nebius Serverless AI Cookbook's Sana Endpoint template |
 | 3 | Modality | Image |
 | 4 | How you ran it | Endpoint |
-| 5 | GPU | L40S (the Sana template) |
+| 5 | GPU | L40S (confirm `gpu-l40s-a` on the Endpoint page) |
 | 6 | Median generation time per asset (s) | from the script output |
 | 7 | Projected cost per asset at N = 1000 (USD) | from the script output |
 
