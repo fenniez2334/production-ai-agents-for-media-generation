@@ -173,20 +173,32 @@ Full text: [homework.md](../cohorts/2026/homework/01-consistent-media-generation
 
 ### Recommended path: Sana Endpoint plus my helper script
 
-I wrote [`code/hw1_gpu_media_worker.py`](../01-consistent-media-generation-on-serverless-gpus/code/hw1_gpu_media_worker.py). It reuses the course helpers, waits for readiness (timing the model load), generates 10 images with seeds 42, 43 and so on, writes `runs/hw1/metrics.json`, and prints the answers to Q6 and Q7.
+I wrote [`code/hw1_gpu_media_worker.py`](../01-consistent-media-generation-on-serverless-gpus/code/hw1_gpu_media_worker.py). It reuses the course helpers, waits for readiness (timing the model load), generates 10 images with seeds 7, 8 and so on (Sana's default seed is 7), writes `runs/hw1/metrics.json`, and prints the answers to Q6 and Q7.
 
 1. **Pick your creative idea** (Q1). Edit `DEFAULT_PROMPTS` in the script, or write 10 prompts, one per line, in a text file. (The default is a fox character across 10 winter scenes. Make it yours!) No real people, brands or known characters.
 2. **Look up today's price** for a preemptible L40S: [Compute pricing](https://docs.nebius.com/compute/resources/pricing). The course quoted $0.75/h on 2026-11-16.
-3. **Create a fresh Sana Endpoint** from the [template](https://console.nebius.com/serverless/endpoint/create?template=sana). Note the time you click Create and the time it shows RUNNING. The difference is `--startup-s`.
-4. If this is a new Endpoint, delete the old `BASE_URL`/`TOKEN` lines from `code/.env`. Then run, as soon as it's RUNNING:
+3. **Create a fresh Sana Endpoint** from the [template](https://console.nebius.com/serverless/endpoint/create?template=sana) (copy the token *before* Create). **Write down the clock time you click Create**, e.g. `14:02:10`.
+4. While it's still starting, copy the Endpoint's HTTPS URL and run (put your Create time after `--created-at`):
 
    ```powershell
    cd 01-consistent-media-generation-on-serverless-gpus/code
    ```
    ```powershell
-   uv run python hw1_gpu_media_worker.py --prompts-file hw1/prompts.txt --price-per-hour 0.75 --startup-s 180
+   uv run python hw1_gpu_media_worker.py --prompts-file hw1/prompts.txt --size 512x512 --price-per-hour 0.75 --created-at 14:02:10
    ```
-   My idea: 10 anime RPG characters. Records are in `code/hw1/npcs.csv`, prompts in `code/hw1/prompts.txt` (one per line, shared style text at the end). Add `--size 1024x1024` for sharper portraits (slower); whichever size you choose, report the numbers from that run.
+   - It asks for the URL and token: paste them now, while the Endpoint is starting (the token doesn't show as you paste).
+   - Then it waits: **press Enter the moment the console shows RUNNING.** The script measures the startup (Create → RUNNING) and then the model load (RUNNING → model answers) for you.
+   - If a request fails partway, it saves `runs/hw1/metrics_partial.json` and tells you to stop the Endpoint.
+   - (Alternative to `--created-at`: work out the seconds yourself and pass `--startup-s 210`.)
+   My idea: 10 anime RPG characters. Records are in `code/hw1/npcs.csv`, prompts in `code/hw1/prompts.txt` (one per line, shared style text at the end). Size: **512x512**, the course default (decided 6 Dec, paying myself). Going smaller doesn't save real money: Sana is built for 1024px and looks noticeably worse at 256, while 10 images at 512 cost about one cent of GPU time. The bill comes from the minutes the Endpoint is RUNNING.
+
+   **Paying myself: keep the RUNNING minutes short** (at $0.75/h, every minute costs ~$0.0125):
+   - Have everything ready *before* clicking Create: today's price looked up, `code/.env` cleared (or absent), this command typed in a terminal.
+   - Start the script as soon as the Endpoint shows RUNNING. It waits for the model load itself.
+   - Run the 10 images once. Don't re-run unless something failed.
+   - Lesson 02's notebook experiments are optional. If you want them, run them on the *same* Endpoint right after the script, not on a new one later.
+   - Stop the Endpoint as soon as the script prints its numbers. Check Billing → Usage the next day.
+   - Expected total: roughly 15–30 min RUNNING ≈ **$0.20–0.40**.
    Replace 0.75 and 180 with your own numbers. Add `--api-price <USD>` once you know the API price, or recompute later with the formula.
 5. **Stop the Endpoint** right away.
 6. **Find a per-call API price** for Sana (or the closest equivalent, if no service sells Sana), for example on fal.ai or Replicate. Write down the price and the date you read it. Breakeven = `ceil(F / (p − c))`. With a cheap, fast model like Sana, `p ≤ c` is possible, and then the answer is "never (0)".
