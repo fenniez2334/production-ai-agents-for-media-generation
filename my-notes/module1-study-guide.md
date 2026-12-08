@@ -211,11 +211,59 @@ I wrote [`code/hw1_gpu_media_worker.py`](../01-consistent-media-generation-on-se
 | 2 | Model | Sana 1.6B (`Efficient-Large-Model/Sana_1600M_1024px_diffusers`), deployed from the Nebius Serverless AI Cookbook's Sana Endpoint template |
 | 3 | Modality | Image |
 | 4 | How you ran it | Endpoint |
-| 5 | GPU | L40S (confirm `gpu-l40s-a` on the Endpoint page) |
-| 6 | Median generation time per asset (s) | from the script output |
-| 7 | Projected cost per asset at N = 1000 (USD) | from the script output |
+| 5 | GPU | L40S (`gpu-l40s-a`, preemptible, `1gpu-8vcpu-32gb`) |
+| 6 | Median generation time per asset (s) | **2.44 s** (measured 2026-12-08) |
+| 7 | Projected cost per asset at N = 1000 (USD) | **$0.000635** (F = $0.0863, c = $0.000549, at $0.81/h) |
 
 Also: push your code to your fork and submit that link as the homework URL. Then write a short **learning-in-public** post (LinkedIn or X) with one image, the median time and the cost per asset, tagging DataTalksClub and Nebius. It earns extra points. Never post tokens or `.env`.
+
+### My Homework 1 run: the shell commands I actually used (2026-12-08)
+
+Everything runs in **local PowerShell** on my PC. The GPU work happens on the Nebius Endpoint, and my PC only sends the prompts and saves the images.
+
+**One-time fix (only needed once per PC).** Python had been installed inside the Claude app's private folder, so my own PowerShell couldn't find it and printed `No Python at '"C:\Users\...\cpython-3.12.13...\python.exe'`. This installs it where PowerShell can see it. Ignore the warning about `python3.12.exe` it prints.
+
+```powershell
+uv python install 3.12.13
+```
+
+**1. Go to the code folder:**
+
+```powershell
+cd C:\Users\feife\zoomcamp\production-ai-agents-for-media-generation\01-consistent-media-generation-on-serverless-gpus\code
+```
+
+**2. In the console:** open the Sana template, check Preemptible, L40S Intel, `1 GPU - 8 CPUs - 32 GiB`, disk 500 GB (the default) and the cost estimate ($0.81/h total: compute $0.76 + storage $0.05). Generate the token, copy it, click **Create secret**, then **Create**. Note the Create time: the first log line, `Provisioning resources for the workload`, shows it in my local time.
+
+**3. Run the script right away** (use the price from the cost estimate and the Create time):
+
+```powershell
+uv run python hw1_gpu_media_worker.py --price-per-hour 0.81 --created-at 00:45:03
+```
+
+- `Endpoint HTTPS URL:` paste the URL from the Endpoint page, then Enter.
+- `Endpoint token:` paste the token once (it stays hidden), then Enter. Both are saved to git-ignored `code\.env`. Delete that file before using a new Endpoint.
+- Press Enter **the moment the console shows RUNNING**.
+
+**4. Stop the Endpoint** in the console as soon as the numbers are printed. A stopped Endpoint bills nothing; its disk is released.
+
+**5. Results** are in `code\runs\hw1\`. That folder is git-ignored, so I copied the images and `metrics.json` to `code\hw1\results\` to commit them.
+
+**PowerShell gotchas I hit:**
+- `deactivate` leaves an activated virtual environment, the `(production-ai-agents-...)` prefix. It didn't fix the Python error; the install above did.
+- To run a program from a quoted path, put `&` in front: `& 'C:\path\python.exe' script.py`. Without it you get `Unexpected token`.
+- Never put the token in a command like `$env:TOKEN = "..."`, because PowerShell saves command history to disk.
+
+**What went wrong with the timing, and the fix:** I pressed Enter about 170 s after the model was already ready (I was fixing Python), so the script measured startup = 554 s and load = 0.5 s. I corrected both from the Endpoint log:
+
+| Phase | Log lines (local time) | Seconds |
+|---|---|---|
+| Startup | `Provisioning resources` 00:45:03 → `Starting workload container` 00:50:31 | 327.6 |
+| Model load | `Starting workload container` → `Application startup complete` 00:51:27 | 56.0 |
+| Idle (billed, left out of the projection) | → first request 00:54:17 | 169.8 |
+| 10 images | 00:54:17 → 00:54:45 | ~28 |
+
+Next time: start the script **before** RUNNING, so it measures the load itself, and check the log anyway.
 
 ### Sanity check of the scale you should expect
 Example only, not your answer: startup 180 s + load 120 s, median 1.2 s, $0.75/h →
