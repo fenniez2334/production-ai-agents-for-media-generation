@@ -43,7 +43,7 @@ Run on a preemptible (spot) GPU when you can: it's cheaper and leaves more of yo
 
 What is the creative idea behind your asset? Why did you choose this topic? Two or three sentences.
 
-My Answer: I'm making an anime-style fantasy RPG (planned for RPG Maker) and need portraits for my party members and NPCs. I'm generating 10 different characters, from heroes to villagers, in one shared anime art style, to test whether a serverless GPU can be my character-art pipeline and what one portrait costs at game scale.
+My Answer: I'm making an anime-style fantasy RPG (planned for RPG Maker) and need portraits for my party members and NPCs. I generated 10 different characters, from heroes to villagers, in one shared anime art style, to test whether a serverless GPU can be my character-art pipeline and what one portrait costs at game scale.
 
 ### Question 2
 
@@ -89,13 +89,13 @@ My answer: L40S
 
 What was your median generation time per media asset, in seconds?
 
-My answer: ≈1.5 s (estimated, not measured: my Nebius credits hadn't arrived before the deadline. Based on the course's Sana reference runs: 4.42 s at 1024×1024 on an L40S, scaled to 512×512, plus about 0.35 s for the request over the network.)
+My answer: 2.44 s (measured: Sana 1.6B on a preemptible L40S Endpoint, 512×512, 20 steps, 10 images in one run on 2026-12-08; the first image took 6.2 s, the rest 2.3–2.7 s)
 
 ### Question 7
 
 What is your projected cost per asset at N = 1000, in USD?
 
-My answer: ≈$0.0004 (estimated, not measured: $0.81/h, the console's total for the preemptible L40S Endpoint, with an assumed 180 s startup and 100 s model load from the course runs. F ≈ $0.063, c ≈ $0.00034, so F/1000 + c ≈ $0.0004.)
+My answer: $0.000635 (measured run at $0.81/h, the console's total for the Endpoint: startup 327.6 s and model load 56.0 s from the Endpoint log, so F = $0.0863; c = $0.000549 per image; F/1000 + c = $0.000635)
 
 ## Learning in Public
 

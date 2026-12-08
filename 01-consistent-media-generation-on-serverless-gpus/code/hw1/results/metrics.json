@@ -1,0 +1,133 @@
+{
+  "run_at": "2026-12-08T06:54:45+00:00",
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "model_revision": "ac0da2ff55fbe434795be0dce883042e4d49e2fc",
+  "mode": "endpoint",
+  "gpu": "L40S",
+  "size": "512x512",
+  "price_per_hour_usd": 0.81,
+  "startup_s": 327.6,
+  "ready_s": 56.0,
+  "median_latency_s": 2.441,
+  "first_latency_s": 6.236,
+  "api_price_usd": null,
+  "cost": {
+    "marginal_compute_usd": 0.0005491125000000001,
+    "fixed_run_usd": 0.08631090000000002,
+    "projected_compute_usd_per_asset": {
+      "1": 0.08686001250000003,
+      "10": 0.009180202500000003,
+      "1000": 0.0006354234000000001
+    },
+    "breakeven_assets": null
+  },
+  "assets": [
+    {
+      "i": 1,
+      "seed": 7,
+      "prompt": "Anime style character portrait of Aria the hero, young swordswoman, short silver hair, blue eyes, light armor with a red scarf, determined smile, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 6.236,
+      "file": "asset-01.png",
+      "bytes": 300446,
+      "sha256": "3ce8e80ddbc9d2040d972f386e9fb52151c2cef22f9d71d8541df730e212554b"
+    },
+    {
+      "i": 2,
+      "seed": 8,
+      "prompt": "Anime style character portrait of Kael the thief, cheerful teenage boy, messy brown hair, green bandana, freckles, mischievous grin, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.443,
+      "file": "asset-02.png",
+      "bytes": 319659,
+      "sha256": "9cc55c1fe8e1020b9e61a2493d4fd3ebb7d9572b20e0e2284cea5979ec68d32d"
+    },
+    {
+      "i": 3,
+      "seed": 9,
+      "prompt": "Anime style character portrait of Lumi the healer, elf girl, long braided blonde hair, pointed ears, white and gold robes, gentle expression, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.391,
+      "file": "asset-03.png",
+      "bytes": 342577,
+      "sha256": "013c514f0e6fe94127fbb2e1a19dda277893c4791f0b95730e9bb0ae0d7b936c"
+    },
+    {
+      "i": 4,
+      "seed": 10,
+      "prompt": "Anime style character portrait of Brom the blacksmith, burly dwarf, braided red beard, soot-stained apron, goggles on his forehead, grumpy frown, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.282,
+      "file": "asset-04.png",
+      "bytes": 281031,
+      "sha256": "161db4c41a93b58c1615f827d1f5ba682bb8f1935f5638f5f4255548a76bffee"
+    },
+    {
+      "i": 5,
+      "seed": 11,
+      "prompt": "Anime style character portrait of Seraphine the dark mage, long black hair, violet eyes, hooded purple cloak with silver runes, calm mysterious look, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.438,
+      "file": "asset-05.png",
+      "bytes": 369889,
+      "sha256": "bbec1a652d3ba49189c80a7737f3ea61a29a2406579ed8a38a1a7991b4eafb73"
+    },
+    {
+      "i": 6,
+      "seed": 12,
+      "prompt": "Anime style character portrait of Tomas the village elder, old village elder, long white beard, wooden staff, kind wrinkled smile, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.409,
+      "file": "asset-06.png",
+      "bytes": 303469,
+      "sha256": "b6f3d61af1ddee5f441375434f478d5a5e4d49be4928554bc9469a7e45386862"
+    },
+    {
+      "i": 7,
+      "seed": 13,
+      "prompt": "Anime style character portrait of Mira the merchant, cat-eared girl, orange hair, round glasses, holding a coin pouch, cheerful, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.501,
+      "file": "asset-07.png",
+      "bytes": 423888,
+      "sha256": "858745bbc58717e46285ea26bfa0e85891042cbc21fa766ca01e596e76b17d17"
+    },
+    {
+      "i": 8,
+      "seed": 14,
+      "prompt": "Anime style character portrait of Reyes the knight captain, knight commander, short black hair, scar across one cheek, steel armor with a blue cape, stern, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.465,
+      "file": "asset-08.png",
+      "bytes": 383550,
+      "sha256": "5d052b056de959d8d0791a7a2b45b6cef3fe1dc1cf4aca20f3d24a8139962713"
+    },
+    {
+      "i": 9,
+      "seed": 15,
+      "prompt": "Anime style character portrait of Pip the innkeeper, young girl, pink twin tails, apron, holding a wooden tray, energetic smile, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.73,
+      "file": "asset-09.png",
+      "bytes": 314616,
+      "sha256": "e0c5056c297705bce52f5175122133469bb60d3a6703e1fe3af86b1b1913a9e4"
+    },
+    {
+      "i": 10,
+      "seed": 16,
+      "prompt": "Anime style character portrait of Zephyr the bard, wanderer with a teal ponytail, feathered hat, lute on his back, relaxed smile, clean line art, cel shading, vibrant colors, head and shoulders, facing the viewer, plain light gray background",
+      "latency_s": 2.288,
+      "file": "asset-10.png",
+      "bytes": 282760,
+      "sha256": "733e07b8910b7e42d5e1120ba0537780ce0c736ce0140afb33ea63460b6875d4"
+    }
+  ],
+  "script_measured": {
+    "startup_s": 554.1,
+    "ready_s": 0.531,
+    "note": "Enter was pressed ~170 s after the model was ready (local Python fix), so the script folded startup, load and idle into startup_s."
+  },
+  "idle_before_requests_s": 169.8,
+  "timing_source": "Nebius Endpoint log (local time CST, 2026-12-08); startup = Create -> 'Starting workload container', load = that -> 'Application startup complete'",
+  "endpoint_log_times": {
+    "create_provisioning": "00:45:03.380",
+    "workload_init_started": "00:49:34.396",
+    "downloading_image": "00:49:40.697",
+    "container_started_running": "00:50:31.016",
+    "server_loading_model": "00:50:38.443",
+    "app_startup_complete_ready": "00:51:26.984",
+    "first_client_request": "00:54:16.830",
+    "last_image_done": "00:54:44.575"
+  }
+}
