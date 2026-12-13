@@ -43,6 +43,8 @@ How many tool calls did the agent make?
 - 5
 - 7
 
+My answer: 3 (`start_endpoint` → `generate_image` → `stop_endpoint`; the agent stopped the spot H100 Endpoint itself, and the clean-up cell deleted it)
+
 ## Q2. Images from a Job
 
 The Job tool takes at most `MAX_OPTIONS = 4` prompts. Let's see what happens when we ask the agent for more.
@@ -65,6 +67,8 @@ How many images did the Jobs make?
 - 6
 - 10
 
+My answer: 4 (the first call with 6 prompts was refused with a `ModelRetry` and started no Job; the agent then sent 4 prompts in one call, one Job, so `len(options)` is 4)
+
 ## Q3. Cost per image with a Job
 
 `generate_keyframe_options` measures how long the Job ran and keeps it in `seconds`. Let's print this value.
@@ -84,6 +88,8 @@ What did one image from the Q2 Job cost, in USD?
 - $0.03
 - $0.10
 - $0.30
+
+My answer: $0.03 (the Job ran `seconds` = 215 s on a spot H100: 215 / 3600 × $2.07 = $0.123, / 4 images = $0.031 per image)
 
 ## Q4. Judging with a shorter brief
 
@@ -112,6 +118,8 @@ How many of the 3 images got `PASS`?
 - 2
 - 3
 
+My answer: 2 (`02-first-image.png` and `h100_k01_illustration.png` got PASS; the signature is no longer against the brief. `2b_gift_under_stars.webp` still got RETRY for the girl's face)
+
 ## Q5. Judge consistency
 
 Put the full "Must not show" line back into the brief, then run the cells from the brief down to the judge again. Set the judge to `MODEL_NAME` like we did in Q4.
@@ -135,6 +143,8 @@ How many of the 15 verdicts match the reference?
 - 12
 - 15
 
+My answer: 15 (every image got its reference verdict in all 5 runs)
+
 ## Q6. Reviews with one batch
 
 For the last question, we'll run the review-and-retry loop from section 4 of the 2.4 notebook.
@@ -156,6 +166,8 @@ How many reviews are in `card.reviews` after the run?
 - 4
 
 Check `card.clips` too and see if a video was made.
+
+My answer: 2 (both images in the one batch got RETRY; the tool refused a second batch, and `card.clips` is `None`, so no video was made)
 
 ## Cleanup
 

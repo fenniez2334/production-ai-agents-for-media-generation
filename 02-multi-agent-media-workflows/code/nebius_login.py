@@ -100,8 +100,29 @@ def _sdk():
     return get_sdk(None)
 
 
+def _off_loop(work):
+    """Call work() here, or on a worker thread when this thread runs an event loop.
+
+    Jupyter runs every cell inside an event loop, and the Nebius SDK refuses synchronous
+    calls there (LoopError). nebius_serverless does the same for its own calls.
+    """
+    import asyncio
+    from concurrent.futures import ThreadPoolExecutor
+
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return work()
+    with ThreadPoolExecutor(1, thread_name_prefix="nebius-login") as pool:
+        return pool.submit(work).result()
+
+
 def _list(client_cls, request_cls, project: str) -> list[dict]:
     """Every item of a List call, as JSON dicts, following the pages."""
+    return _off_loop(lambda: _list_here(client_cls, request_cls, project))
+
+
+def _list_here(client_cls, request_cls, project: str) -> list[dict]:
     import json
 
     client = client_cls(_sdk())
@@ -132,6 +153,95 @@ def list_jobs(project: str) -> list[tuple[str, str, str]]:
     from nebius.api.nebius.ai.v1 import JobServiceClient, ListJobsRequest
 
     return [_row(r) for r in _list(JobServiceClient, ListJobsRequest, project)]
+
+
+S3_ENDPOINT = os.getenv("S3_ENDPOINT_URL", "https://storage.eu-north1.nebius.cloud")
+S3_KEY_ENV = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY")
+
+
+def s3_login() -> None:
+    """Ask for the Object Storage access key (once per process). Never written anywhere.
+
+    Cloud Shell prints the key ID and the secret (see the study guide); they live only in
+    this process's environment, where boto3 finds them.
+    """
+    for name, label in zip(S3_KEY_ENV, ("access key ID", "secret access key"), strict=True):
+        if not os.environ.get(name):
+            value = getpass.getpass(f"Paste the {label} (it stays hidden), then press Enter: ")
+            if not value.strip():
+                raise SystemExit(f"No {label} pasted.")
+            os.environ[name] = value.strip()
+
+
+def _s3_client():
+    import boto3
+
+    region = S3_ENDPOINT.removeprefix("https://storage.").split(".")[0]  # e.g. eu-north1
+    return boto3.client("s3", endpoint_url=S3_ENDPOINT, region_name=region)
+
+
+def check_bucket(bucket: str) -> None:
+    """Check, for free, that the key can reach the bucket: before a Job costs anything."""
+    keys = _s3_client().list_objects_v2(Bucket=bucket, MaxKeys=5).get("KeyCount", 0)
+    print(f"OK: the access key can read s3://{bucket} ({keys} objects listed)")
+
+
+def s3(*args: str) -> None:
+    """`aws s3 cp s3://bucket/key local-path` without the AWS CLI: gpu_utils.s3 for Windows."""
+    if len(args) != 3 or args[0] != "cp" or not args[1].startswith("s3://"):
+        raise ValueError(f"Only 'cp s3://bucket/key local-path' is supported, not {args}")
+    bucket, key = args[1].removeprefix("s3://").split("/", 1)
+    Path(args[2]).parent.mkdir(parents=True, exist_ok=True)
+    _s3_client().download_file(bucket, key, args[2])
+
+
+AGENT_PREFIX = "agent-"  # the 2.3 notebook names every Endpoint it creates agent-<model>-<time>
+
+
+def agent_endpoints(project: str) -> list[tuple[str, str, str]]:
+    """(id, name, state) of every agent-... Endpoint: gpu_utils.agent_endpoints without the CLI."""
+    return [row for row in list_endpoints(project) if row[1].startswith(AGENT_PREFIX)]
+
+
+def delete_agent_endpoints(project: str, timeout_s: int = 600, every_s: int = 15) -> None:
+    """Delete every agent-... Endpoint and wait until none is left, without the nebius CLI.
+
+    The Windows version of gpu_utils.delete_agent_endpoints: same steps, through the SDK.
+    It also finds Endpoints the notebook lost track of after a kernel restart. Never raises:
+    a refused request is printed and sent again at the next check.
+    """
+    import time
+
+    import nebius_serverless as ns
+
+    deadline = time.monotonic() + timeout_s
+    asked, last = set(), None
+    while True:
+        try:
+            left = agent_endpoints(project)
+        except Exception as e:  # noqa: BLE001 - keep checking, as the course's version does
+            print(f"couldn't list the Endpoints, checking again: {e}")
+            left = last
+        if left == []:
+            print("no agent-... Endpoint left")
+            return
+        for endpoint_id, name, state in left or []:
+            if state == "DELETING" or endpoint_id in asked:
+                continue
+            try:
+                ns.endpoints.get(endpoint_id, quiet=True).delete(quiet=True)
+                asked.add(endpoint_id)
+                print(f"deleting {name}")
+            except Exception as e:  # noqa: BLE001 - e.g. an operation still running on it
+                print(f"{name}: delete refused, asking again later: {e}")
+        states = ", ".join(f"{name} {state}" for _, name, state in left or [])
+        if time.monotonic() > deadline:
+            print(f"still there after {timeout_s} s: {states}. Run this again in a few minutes")
+            return
+        if left != last:
+            print(f"waiting: {states}")
+        last = left
+        time.sleep(every_s)
 
 
 def print_resources(project: str) -> None:

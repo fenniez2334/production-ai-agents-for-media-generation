@@ -184,7 +184,166 @@ Each lesson lists **Watch**, **Do**, the **key ideas** and **self-check question
 
 ---
 
-## 4. Homework 2: Media Agent (due Mon 14 Dec, 23:59 UTC)
+## 4. Homework 2, rewritten: 6 questions on the course notebooks (due Mon 14 Dec, 23:59 UTC)
+
+On 13 Dec the course **rewrote Homework 2** ([homework.md](../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md)). It's now 6 multiple-choice questions on the 2.3 and 2.4 notebooks, and any answer counts (`answer_type: any`). My portrait agent from the old version (section 4b below) is now the optional "Learning in Public" part. Submit: <https://datatalks.club/courses/production-ai-agents-generative-media/2026/homework/module2>, with the link to the notebooks with my runs.
+
+| Q | Notebook | GPU? | Status | My answer |
+|---|---|---|---|---|
+| Q1 tool calls with an Endpoint | 2.3 section 1 | spot H100, ~$0.17 | ✅ 13 Dec | **3** (`start_endpoint` → `generate_image` → `stop_endpoint`) |
+| Q2 images from a Job (6 prompts, max 4) | 2.3 section 2 | spot H100 Job + bucket, $0.12 | ✅ 13 Dec | **4** (the 6-prompt call was refused, then one Job of 4) |
+| Q3 cost per Job image ($2.07/h) | 2.3 section 2 | (the Q2 run) | ✅ 13 Dec | **$0.03** (215 s → $0.123 / 4 = $0.0309) |
+| Q4 PASS count with a shorter brief | 2.4 | no, LLM only | ✅ 13 Dec | **2** (the signature image now passes) |
+| Q5 judge consistency, 15 calls | 2.4 | no, LLM only | ✅ 13 Dec | **15** (every call agreed) |
+| Q6 reviews with `Card(max_batches=1)` | 2.4 | no, LLM only | ✅ 13 Dec | **2** (both RETRY, no video) |
+
+### Q4–Q6: how to run them (no GPU, a few cents)
+
+I added a section **"Homework 2: Q4-Q6"** at the end of [`04-judge-loop.ipynb`](../02-multi-agent-media-workflows/code/04-judge-loop.ipynb). It doesn't change any cell above it: Q4 makes a second judge from a shortened copy of the brief, so the full brief stays as it is for Q5 and Q6.
+
+1. Start JupyterLab from the repo root, as before: `uv run jupyter lab`. It opens in the browser. Open `02-multi-agent-media-workflows/code/04-judge-loop.ipynb`. If it was still open from last time, close the tab and open it again (or **File → Reload Notebook from Disk**), so the new cells show up.
+2. **Kernel → Restart Kernel**, so nothing old is left in memory.
+3. Run the cells from the top through **section 3** (Setup, the brief, the judge, the test table, `Card`, the tools). The cell that compares the 3 judge models makes 9 calls; that's fine.
+4. Scroll to the end and run the 3 Homework 2 code cells in order:
+   - **Q4** prints each test image, its verdict with the shorter brief, and `Q4: N of 3 images got PASS`. Think first: the brief no longer forbids text and logos, so the image with only a **signature** problem may now pass.
+   - **Q5** takes a minute or two (15 judge calls) and prints `Q5: N of 15 verdicts match the reference`.
+   - **Q6** prints the agent's `TOOL CALL` lines, then `Q6: N reviews in card.reviews` and `card.clips`. With one batch, no image can PASS, so expect no video (`card.clips: None`).
+5. Save the notebook (Ctrl+S in JupyterLab), so the outputs stay in it: the homework asks for the link to the notebooks with my runs.
+6. Paste me the three `Q…:` lines and I'll fill in the table.
+
+**What can go wrong:** an `AssertionError` in Q4 or Q5 means section 1 wasn't run (or the brief above was edited); run it again. A `429` or timeout from Token Factory: just run the cell again.
+
+### Q4–Q6 results (13 Dec, judge `zai-org/GLM-5.3-Flash`)
+
+| Image | Reference (full brief) | Q4: shorter brief | Q5: full brief, 5 runs | Q6: in `card.reviews` |
+|---|---|---|---|---|
+| `02-first-image.png` (telescope under the stars) | PASS | PASS | PASS ×5 | (in batch 2, never made) |
+| `2b_gift_under_stars.webp` (Emma in the frame) | RETRY | RETRY: a person and her face | RETRY ×5 | RETRY |
+| `h100_k01_illustration.png` (signature in the corner) | RETRY | **PASS** | RETRY ×5 | RETRY |
+
+**Lessons:**
+- **Q4: the judge checks only what the brief says.** With "readable text or letters" gone, a signature is no longer a problem. A brief that misses a rule lets that defect through, however good the judge is.
+- **Q5: on clear-cut cases this judge is stable** (15/15). That doesn't prove it's stable on borderline images: my Reyes portrait got RETRY in one run and PASS in another.
+- **Q6: the rules in code hold even when the agent wants more.** After 2 RETRYs the agent tried a second batch, the tool refused (`max_batches=1`), and with no PASS there's no video (`card.clips` is `None`). The agent told the user honestly why there is no video.
+
+
+### Q1: how to run it (paid: a spot H100 for about 10 min, ≈ $0.35 of promo credits)
+
+I added Homework 2 cells to [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-tools.ipynb), and two functions to `nebius_login.py` (`agent_endpoints`, `delete_agent_endpoints`), because the course's listing and **Clean up** cells call the `nebius` CLI, which doesn't run on Windows. The course's own cells are unchanged.
+
+1. Open **Cloud Shell** in the Nebius console (the `>_` icon) and keep it open: you'll need a fresh token from it.
+2. Start JupyterLab from the repo root: `uv run jupyter lab`. Open `02-multi-agent-media-workflows/code/03-gpu-tools.ipynb`. **Kernel → Restart Kernel**.
+3. Run the cells from the top, one by one with Shift+Enter:
+   - **0. Setup** (2 cells), then **"Homework 2: sign in on Windows"**: in Cloud Shell run `nebius iam get-access-token`, copy the long token, paste it into the box under the cell, press Enter. Expect `Project: project-…` and `agent-... Endpoints now: []`.
+   - **The card**: Emma's idea, then **"Homework 2: Leo's idea"**, which replaces it. Run both, in that order.
+   - **Section 1**: the tool cells, the agent, then the **run cell**. 💸 The GPU starts billing here. Expect the Endpoint's states (`PROVISIONING` … `RUNNING`) for ~5–8 min, then `TOOL CALL` lines and the keyframe path.
+   - **The image** (gallery): Leo's red bicycle should show.
+   - **Skip** `print(agent_endpoints())`: it calls the CLI and fails on Windows.
+   - **"Homework 2, Q1"**: prints the tool calls and `Q1: the agent made N tool calls`.
+   - **"Homework 2: clean up now"**: deletes the Endpoint and waits until `no agent-... Endpoint left`. **Run it even if anything above failed.**
+4. **Stop there.** Don't run section 2 (Jobs) yet: it needs the bucket setup (Q2–Q3).
+5. Ctrl+S to save the outputs, then paste me the `Q1:` line and the clean-up output.
+
+**If something goes wrong:**
+- The run cell fails before `RUNNING` (e.g. no spot H100 available, or a quota error): run the clean-up cell, then paste me the error. Any answer counts, so we could switch to an L40S.
+- `The project lookup failed` or `did not accept these credentials`: the token expired (Cloud Shell tokens are short-lived). Restart the kernel and sign in again with a fresh one.
+- The run cell is interrupted: `finally` stops the Endpoint; the clean-up cell deletes it.
+
+
+### Q1 result (13 Dec, 03:11)
+
+- **3 tool calls:** `start_endpoint` → `generate_image` → `stop_endpoint`. The agent stopped the Endpoint itself, right after the image, as its instructions say; `finally` found nothing left to stop.
+- Timeline: `PROVISIONING` → `STARTING` 53 s → `IMAGE_PULLING` 95 s → `RUNNING` 158 s, then a short `503` while Sana loaded, one image, `STOPPED` 48 s later. About 5 min of spot H100 ≈ **$0.17** (my estimate at $2.07/h).
+- Clean-up (the Windows cell): `deleting` → `DELETING` → `no agent-... Endpoint left`.
+- **The image:** a red bicycle on a sunny lawn, balloons by a wooden fence, watercolour style, no people or text. But **there's no bow on the handlebars**, which the idea asks for. Nobody reviews the image in 2.3: exactly what the 2.4 judge is for.
+- Windows fix on the way: Jupyter runs cells inside an event loop and the Nebius SDK refuses sync calls there (`LoopError`). `nebius_login.py` now runs its listing on a worker thread, like `nebius_serverless` does.
+
+
+### Q2–Q3, part 1: the bucket and its access key (once, free)
+
+The Job writes its images to an Object Storage bucket (mounted at `/data`), and the notebook copies them back to the laptop. The course does that copy with the AWS CLI; I use `boto3` instead (already in the project), so nothing new to install. The copy needs an **S3 access key**, and Nebius only makes those with the `nebius` CLI, so that part runs in **Cloud Shell**.
+
+`BUCKET=zoomcamp-hw2-xwrxii` is already in `code/.env` (a random name: bucket names must be unique in the region).
+
+**1. Create the bucket** (console): sidebar **Storage → Object Storage** → **Create resource → Bucket**. Name: `zoomcamp-hw2-xwrxii`. Storage class **Standard**, size **Unlimited**, versioning **off**. Click **Create bucket**. (A few MB of images cost almost nothing.)
+
+**2. Create a service account and its access key** (Cloud Shell, the `>_` icon). Based on the Nebius Object Storage quickstart, with the IDs written out: Cloud Shell's default (`nebius config get parent-id`) is my **tenant** `tenant-e00p6gvmm7ja2wab6d`, not my project, so the docs' `$(nebius config get parent-id)` would give the wrong ID. Paste all at once:
+
+```bash
+export PROJECT_ID=project-e00cjv9rpr00gt81g08pjj
+export TENANT_ID=tenant-e00p6gvmm7ja2wab6d
+
+export SA_ID=$(nebius iam service-account create \
+  --parent-id $PROJECT_ID \
+  --name object-storage-sa \
+  --format jsonpath='{.metadata.id}')
+echo "service account: $SA_ID"
+
+export EDITORS_GROUP_ID=$(nebius iam group get-by-name \
+  --name editors --parent-id $TENANT_ID \
+  --format jsonpath='{.metadata.id}')
+nebius iam group-membership create \
+  --parent-id $EDITORS_GROUP_ID \
+  --member-id $SA_ID
+
+export ACCESS_KEY_ID=$(nebius iam v2 access-key create \
+  --parent-id $PROJECT_ID \
+  --account-service-account-id $SA_ID \
+  --description 'HW2 notebook' \
+  --format json | jq -r '.metadata.id')
+echo "key resource id: $ACCESS_KEY_ID"
+```
+
+Expect `service account: serviceaccount-…` and `key resource id: …` (not empty). If a line prints an error, stop and check it before going on.
+
+*13 Dec:* without `--parent-id` on `access-key create`, Nebius answered `InvalidNid ... found tenant`: that command also falls back to Cloud Shell's tenant default. My service account is `serviceaccount-e00xh0fr3bq0hre2by` (in the `editors` group).
+
+**3. Show the two values the notebook asks for** (still in Cloud Shell, when you're about to run the notebook):
+
+```bash
+nebius iam v2 access-key get --id $ACCESS_KEY_ID --format json | jq -r '.status.aws_access_key_id'
+nebius iam v2 access-key get --id $ACCESS_KEY_ID --format json | jq -r '.status.secret'
+```
+
+The first line is the **access key ID**, the second the **secret**. Paste each into the notebook's hidden boxes. They live only in the kernel: not in `.env`, not in a file. Note the `key resource id` printed in step 2: with it, `access-key get` shows them again later.
+
+**After the homework:** the service account is in the `editors` group, so its key can change a lot more than this bucket. Delete the key when Q2–Q3 are done: `nebius iam v2 access-key delete --id accesskey-e00ddn7pxss76m8p96` (my key, created 13 Dec; the ID isn't the secret).
+
+### Q2–Q3, part 2: run the Job (paid: a spot H100 Job, ~$0.25, maybe ~$0.50 if the agent makes two Jobs)
+
+The Homework 2 cells in section 2 of [`03-gpu-tools.ipynb`](../02-multi-agent-media-workflows/code/03-gpu-tools.ipynb):
+- **"Homework 2: the bucket on Windows"** (after the `BUCKET` cell): asks for the key, checks the bucket **for free**, and swaps `aws s3 cp` for `boto3`.
+- The Job tool cell now records each Job's time (`job_runs`) and prints `Job time: …` (the homework's "print `seconds`"). Lines marked `# Homework 2, Q3`.
+- **"Homework 2, Q2: ask for 6 prompts"** (after the Job agent cell): changes the first line of `job_instructions` to 6 prompts and builds the agent again.
+- **"Homework 2, Q2 and Q3"** (after the gallery): prints `Q2:` and `Q3:`.
+- **"Homework 2: check nothing is left (Windows)"**: the SDK check.
+
+Steps:
+1. JupyterLab (`uv run jupyter lab`), open the notebook, **Kernel → Restart Kernel**.
+2. Run **Setup**, **sign in on Windows** (fresh Cloud Shell token), **Emma's idea**, **Leo's idea**.
+3. In **section 1**, run only the cells that *define* things (the tools cell, `stop_endpoint`…, the image tool, the agent). **Skip the run cell** and everything after it up to section 2 (gallery, `agent_endpoints()`, Q1 count, clean up). Nothing in section 1 costs money unless you run its run cell.
+4. **Section 2**, in order: the `BUCKET` cell, **the bucket on Windows** (paste key ID, then secret; expect `OK: the access key can read s3://zoomcamp-hw2-xwrxii`), the Job tool, the Job agent, **Q2: ask for 6 prompts**, the cancel cell, then the **run cell**. 💸 The GPU bills from here. Expect a `TOOL CALL` with 6 prompts that is refused (no Job), then one with ≤4 prompts, then the Job's states for several minutes, then `Job time: … s for N images`.
+5. The **gallery**, then **Q2 and Q3** (paste me those lines), then **check nothing is left** (expect `OK: no Endpoint is running and no Job is unfinished`). **Skip** the course's **Clean up** cell (CLI).
+6. Ctrl+S.
+
+**If something goes wrong:**
+- `check_bucket` fails (`AccessDenied`, `NoSuchBucket`, `InvalidAccessKeyId`): nothing has cost anything yet. Check the bucket name and the two pasted values; restart the kernel to be asked again.
+- The Job ends `ERROR` with `NotEnoughResources` (no spot H100): paste me the error; any answer counts, so we could switch the Job to an L40S.
+- The run cell is interrupted or fails: its `finally` cancels the unfinished Job; then run **check nothing is left**.
+
+
+### Q2–Q3 result (13 Dec, 03:53)
+
+- The agent first called `generate_keyframe_options` with **6 prompts**: refused by `MAX_OPTIONS = 4` (`ModelRetry`), no Job. It then sent **4 prompts in one call: one Job**, so `len(options)` = **4** (Q2).
+- The Job: `PROVISIONING` → `STARTING` 62 s → `IMAGE_PULLING` 103 s → `RUNNING` 144 s → `COMPLETED` 206 s. `seconds` = **215 s** (create to end of wait).
+- **Q3:** 215 / 3600 × $2.07 = **$0.123** for the Job, / 4 images = **$0.031 per image ≈ $0.03**.
+- From `metrics.json`: Sana loaded in **51.7 s**; the images took 5.8 s, then **0.6 s each**. Almost all of the $0.12 is start-up and model load, the fixed cost F from Module 1: more images per Job would make each one much cheaper.
+- **The 4 images** (832×480): every one has the red bicycle, lawn, fence and balloons, but the brief isn't met everywhere: #1 polka-dot bow on the handlebars ✓; #2 red bow ✓ but **scribbled signatures in two corners**; #3 crayon style, **no bow** and a signature; #4 a **gift box** in place of the bow. Another case for the 2.4 judge.
+- Copied with `boto3` (no AWS CLI). Access key `accesskey-e00ddn7pxss76m8p96`: **delete it** now that Q2–Q3 are done.
+
+---
+
+## 4b. My portrait agent (the original Homework 2, now Learning in Public, due Mon 14 Dec, 23:59 UTC)
 
 Full text: [homework.md](../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md) · Submit: <https://courses.datatalks.club/production-ai-agents-generative-media/homework/module2>
 
