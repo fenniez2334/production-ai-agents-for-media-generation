@@ -12,9 +12,6 @@ Welcome to Module 1 of Production AI Agents for Generative Media! These two week
 > [!WARNING]
 > Make sure you stop or delete your resources (Endpoints, Jobs, JupyterLab) when you finish the module to avoid charges. An Endpoint bills while it's RUNNING, even when it serves no requests.
 
-* Video Link (Coming Soon)
-* Slides (Coming Soon)
-
 <p align="center">
   <img src="../images/diagram-media-factory.png" alt="The Personalized Media Factory: a brief goes to an agent, GPU models generate image, voice or video, a check sends assets that aren't good enough back to revise and regenerate, and the factory scales from 1 to 1,000+ records with a cost per asset" width="100%">
 </p>

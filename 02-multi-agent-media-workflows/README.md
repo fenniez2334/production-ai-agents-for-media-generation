@@ -12,9 +12,6 @@ Welcome to Module 2 of Production AI Agents for Generative Media! This week we m
 > [!WARNING]
 > Make sure you stop or delete your resources (Endpoints, Jobs) when you finish the module to avoid charges. An Endpoint bills while it's RUNNING, even when the agent isn't calling it. Video is the most expensive asset: keep the fast path to two videos or fewer.
 
-* Video Link (Coming Soon)
-* Slides (Coming Soon)
-
 <p align="center">
   <img src="../images/diagram-agent-gpu-tools.png" alt="A CPU agent with planner, generator and reviewer calls GPU models as typed tools: image, voice, video and speech to text. Those tools run on Serverless AI Endpoints and Jobs, and results go to object storage" width="100%">
 </p>
@@ -45,11 +42,11 @@ Default path for the whole module:
 
 ## Homework 2: Media Agent
 
-Turn your Homework 1 generator into an agent with a judge: the agent generates your media assets with a GPU tool, and a separate judge checks each asset against your criteria.
+Turn your Homework 1 generator into an agent with a judge.
 
-* Run your model as a GPU tool on a Serverless Endpoint or Job, as in 2.3
-* The judge returns `PASS`, or `RETRY` with what to fix, as in 2.4, and the agent generates again on `RETRY`
-* Leave nothing running
+* Run your model as a GPU tool on a Serverless Endpoint or Job, as in 2.3, and report the tool calls and the time for one asset
+* Test the judge on at least 4 assets you labelled yourself, as in 2.4, and report how many it got right
+* Generate 5 assets with at most 2 retries each, and report the generations, the pass rate and the cost per accepted asset
 
 Questions and submission: [homework.md](../cohorts/2026/homework/02-multi-agent-media-workflows/homework.md).
 
