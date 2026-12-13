@@ -32,13 +32,28 @@ Which GPU tools did your agent use?
 - Serverless Job
 - Both
 
+My answer: Serverless Endpoint (a Sana Endpoint on a preemptible L40S that the agent starts with `start_endpoint` and stops with `stop_endpoint`; my code deletes it in `finally`, even after a crash)
+
 ### Question 2
 
 What media did your agent generate? Name the kind of media and the model, for example "images with Sana".
 
+My answer: images with Sana: anime RPG character portraits (Sana 1.6B, `Efficient-Large-Model/Sana_1600M_1024px_diffusers`, 512×512), one per character record from Homework 1. Two runs on 2026-12-13 kept 9 of 10 portraits (23 images, 13 RETRY) for about $0.22 of GPU time.
+
 ### Question 3
 
 What criteria does your judge check? List them.
+
+My answer: the judge (a separate agent, pinned to `zai-org/GLM-5.3-Flash`) sees the portrait and the character record and checks:
+
+1. One character: exactly one, head and shoulders, facing the viewer.
+2. Matches the record: every visible feature in the description (hair colour and style, eye colour, ears, beard, clothes or armour, accessories and items), with roughly the right expression.
+3. Anime style: clean line art and cel shading, not photorealistic or 3D.
+4. Plain light background, no scenery.
+5. No text: no letters, signature, watermark, logo or frame, corners included.
+6. No visible defects: deformed face, wrong number of eyes, extra or mangled fingers or limbs, objects merged into the body.
+
+It returns PASS only if all six hold; otherwise RETRY with the problems and a fix for the prompt. The agent then regenerates, up to 3 tries per character (enforced in code), and only a portrait that got PASS can be kept.
 
 ## Learning in Public
 
