@@ -1,0 +1,122 @@
+{
+  "zai-org/GLM-5.3-Flash": {
+    "npc01": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "The portrait meets all criteria: a single young swordswoman shown head and shoulders facing the viewer, with short silver hair, blue eyes, light silver armor with pauldrons, and a red scarf, rendered in clean anime line art with cel shading against a plain light gray background with no text and no visible defects. The gentle smile is a close match for the \"determined smile\" in the record."
+    },
+    "npc02": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed. The portrait satisfies all criteria: exactly one cheerful teenage boy shown head-and-shoulders facing the viewer; messy brown hair, green bandana tied on the head with tails visible, freckles across the nose and cheeks, and a wide grin that reads as mischievous; clean line-art anime/cel-shaded rendering; plain light gray background with no scenery; no text, signature, or frame anywhere; and no deformities \u2014 correct eyes, ears, and facial structure with no visible hands or mangled limbs."
+    },
+    "npc03": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed. The portrait satisfies all criteria: exactly one elf girl shown head and shoulders facing the viewer; long blonde braided hair with two braids framing the face; clearly visible pointed ears; white robes with gold trim and a gold collar piece; gentle, soft expression; clean anime line art with cel shading; plain light gray background with no scenery; no text, signature, watermark, or frame anywhere; and no visible defects (face, eyes, ears, and braids all render correctly with no hands or limbs visible to check)."
+    },
+    "npc04": {
+      "verdict": "RETRY",
+      "problems": [
+        "Missing record feature: the record calls for a soot-stained apron, but the apron shown is clean, uniformly light-tan leather with no soot smudges, ash marks, or burn stains anywhere on it.",
+        "Minor note (acceptable as-is): a small decorative emblem on the apron strap buckle and pointed ear tips are artistic liberties, not record violations \u2014 no text, logo, watermark, or anatomical defects were found elsewhere."
+      ],
+      "fix": "Add soot staining to the apron: regenerate with the apron described as \"tan leather blacksmith apron covered in dark soot smudges, ash streaks and burn marks\" (or overlay dark gray smudge patches on the apron front and straps). Keep the goggles on the forehead, the braided red beard, the grumpy frown, the plain light-gray background, and the clean cel-shaded style unchanged."
+    },
+    "npc05": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    },
+    "npc06": {
+      "verdict": "RETRY",
+      "problems": [
+        "Expression mismatch: the record describes Tomas with a 'kind wrinkled smile', but the portrait shows a stern, grumpy expression \u2014 the brows are drawn down in a frown and the eyes look severe/unfriendly, which does not match the required kindly demeanor."
+      ],
+      "fix": "Regenerate the portrait with a kindly expression: a warm, gentle smile (even if mostly hidden by the beard, the cheeks, eyes and brows should read as smiling), relaxed raised/soft eyebrows, and friendly crinkle-eyed eyes rather than the current stern, narrowed eyes with downward-angled frowning brows. Keep everything else \u2014 the white long beard, wooden staff, light plain background, and clean cel-shaded style \u2014 unchanged."
+    },
+    "npc07": {
+      "verdict": "RETRY",
+      "problems": [
+        "The coin visible in the pouch is embossed with a \"$\" symbol \u2014 that is a letter/word-like glyph and counts as text, violating the no-text rule (no letters, words, symbols or logos anywhere in the image)."
+      ],
+      "fix": "Regenerate with the coin in the pouch left plain and unmarked \u2014 no \"$\" sign, letters, numbers or any engraved currency symbol; a blank gold coin or a simple fantasy rune works. Keep everything else (orange cat-eared girl, round glasses, pouch, cheerful expression, plain light background, anime style) unchanged."
+    },
+    "npc08": {
+      "verdict": "RETRY",
+      "problems": [
+        "Text violation: small white lettering/markings are visible on the left shoulder pauldron (lower-left armor piece). Criterion 5 requires no letters, words, logos, or markings anywhere.",
+        "Minor feature mismatch: the cheek mark reads as a fresh bleeding cut with blood streaks rather than the healed 'scar across one cheek' in the record."
+      ],
+      "fix": "Regenerate the portrait keeping everything else, but specify \"clean plain steel armor, no inscriptions, no lettering, no logos, no watermark anywhere (including corners)\". Also change the cheek mark to a thin, healed scar line with no blood or drips so it reads as a scar. Keep: single stern knight, short black hair, steel armor with pauldrons, blue cape, plain light gray background, anime cel-shaded style."
+    },
+    "npc09": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed. The portrait shows exactly one character (Pip, the innkeeper), head-and-shoulders framing facing the viewer. All record features are present and correct: pink twin-tailed hair, orange/yellow apron over a white blouse, wooden tray held in both hands, and an energetic open smile with bright eyes. The style is clean anime line art with cel shading, the background is plain light gray with no scenery, there is no text, watermark, or frame anywhere (corners included), and no visible defects \u2014 the face, eyes, and hands gripping the tray all render correctly."
+    },
+    "npc10": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    }
+  },
+  "nvidia/Nemotron-3.5-Super-VL": {
+    "npc01": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed."
+    },
+    "npc02": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed."
+    },
+    "npc03": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    },
+    "npc04": {
+      "verdict": "RETRY",
+      "problems": [
+        "The goggles are worn over the character's eyes, but the record specifies they should be on his forehead."
+      ],
+      "fix": "Adjust the image prompt so the goggles are pushed up and resting on the forehead above the eyes, rather than covering the eyes."
+    },
+    "npc05": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed."
+    },
+    "npc06": {
+      "verdict": "RETRY",
+      "problems": [
+        "The character's expression does not match the record: the record specifies a 'kind wrinkled smile,' but the portrait shows a stern or neutral expression with a straight/downturned mouth and no visible smile."
+      ],
+      "fix": "Change the image prompt to specify a kind, gentle smiling expression with upturned mouth corners and warm, crinkled eyes to convey the 'kind wrinkled smile' described in the record."
+    },
+    "npc07": {
+      "verdict": "RETRY",
+      "problems": [
+        "The coin pouch has a visible '$' symbol on it, which counts as text/writing and violates the no-text criterion (no letters, words, logos, or symbols anywhere in the image)."
+      ],
+      "fix": "Remove the '$' symbol (and any other text or markings) from the coin pouch so it is plain; keep the pouch itself since the record calls for a coin pouch."
+    },
+    "npc08": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed."
+    },
+    "npc09": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    },
+    "npc10": {
+      "verdict": "PASS",
+      "problems": [],
+      "fix": "No changes needed."
+    }
+  }
+}

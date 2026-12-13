@@ -1,0 +1,194 @@
+{
+  "run_at": "2026-12-13T02:03:46-06:00",
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "gpu": "gpu-l40s-a 1gpu-8vcpu-32gb (preemptible)",
+  "size": "512x512",
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "agent_models": [
+    "zai-org/GLM-5.3-Flash",
+    "nvidia/Nemotron-3.5-Super-VL"
+  ],
+  "max_attempts": 3,
+  "wall_s": 607.5,
+  "endpoint_billed_s": 540.2,
+  "price_per_hour_usd": 0.81,
+  "endpoint_cost_usd": 0.1215,
+  "median_generation_s": 2.41,
+  "llm_usage": null,
+  "error": "UsageLimitExceeded: The next request would exceed the request_limit of 50. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits",
+  "characters": {
+    "npc01": {
+      "name": "Aria",
+      "attempts": [
+        {
+          "image": "npc01-try1.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "The portrait satisfies all six criteria: exactly one character shown head and shoulders facing the viewer; features match the record (short silver hair, blue eyes, light silver armor with pauldrons, red scarf, gentle determined smile); clean anime line art with cel shading; plain light gray background with no scenery; no text, watermark, or frame anywhere; and no visible defects such as deformed features, wrong anatomy, or merged objects."
+        }
+      ],
+      "kept": "npc01-try1.png"
+    },
+    "npc02": {
+      "name": "Kael",
+      "attempts": [
+        {
+          "image": "npc02-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Extra accessory not in the record: Kael is wearing a large green scarf wrapped around his neck. The record specifies only a green bandana, freckles and a mischievous grin \u2014 no scarf. This added clothing item must be removed.",
+            "Minor: the grin is currently a mild closed-mouth smirk; pushing the expression slightly more mischievous (wider grin, raised brow) would match the record better, though this alone would not block a pass."
+          ],
+          "fix": "Regenerate the same portrait without the neck scarf: keep the messy brown hair, green head bandana, freckles, smirk and plain light background, and explicitly state \"no scarf, no neckwear, bare neck with simple collar only\" in the prompt so no extra accessory is added."
+        },
+        {
+          "image": "npc02-try2.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": ""
+        }
+      ],
+      "kept": "npc02-try2.png"
+    },
+    "npc03": {
+      "name": "Lumi",
+      "attempts": [
+        {
+          "image": "npc03-try1.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "No changes needed \u2014 the portrait satisfies all six criteria and accurately depicts Lumi as described in the record."
+        }
+      ],
+      "kept": "npc03-try1.png"
+    },
+    "npc04": {
+      "name": "Brom",
+      "attempts": [
+        {
+          "image": "npc04-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing record feature: the apron is present but looks clean cream/tan \u2014 there is no soot staining, while the record specifies a soot-stained apron.",
+            "Wrong anatomy for the race: the visible ear is pointed/elf-like, but Brom is a dwarf and should have a round, human-like ear.",
+            "Minor style note: the rendering reads more like Western comic art than anime; ask for anime-style clean line art and cel shading to stay consistent with the set."
+          ],
+          "fix": "Regenerate with prompt adjustments: (1) specify a \"soot-stained, charcoal-smeared leather work apron\" with dark smudges around the chest and hem; (2) specify \"round, human-like dwarf ears\" so the ear does not come out pointed. Keep the red braided beard, forehead goggles, frown, and plain light background unchanged."
+        },
+        {
+          "image": "npc04-try2.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Ears: the visible ear is long and pointed, elf-like. The record describes Brom as a dwarf, who should have short, rounded human-like ears \u2014 the pointed ear misreads the character's race.",
+            "Apron: the record says 'soot-stained apron', but the brown leather apron/overalls appear clean, with no visible soot smudges or ash marks."
+          ],
+          "fix": "Regenerate keeping everything else, but specify \"dwarf with short, rounded human-like ears (not pointed)\". Also add \"brown leather apron covered in dark soot smudges and ash stains\" so the soot-stained apron reads clearly. Keep the goggles on the forehead, braided red beard, grumpy frown, plain light background and no text."
+        },
+        {
+          "image": "npc04-try3.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Goggles are worn over his eyes instead of resting on his forehead as the record specifies.",
+            "The ears are huge and pointed (elf-like); the record says dwarf, which calls for small, rounded human ears - this is a racial feature mismatch.",
+            "Minor: the soot flecks scattered across the plain background and face are borderline clutter, but acceptable if kept subtle after regenerating."
+          ],
+          "fix": "Update the image prompt: \"grumpy burly dwarf blacksmith, small rounded human ears (NOT pointed elf ears), braided red beard, soot-stained leather apron, grumpy frown, goggles pushed up and resting on his forehead above the eyebrows (straps around the head, lenses facing up), plain light background, clean anime cel-shading, no text.\" Keep everything else as-is."
+        }
+      ],
+      "kept": null
+    },
+    "npc05": {
+      "name": "Seraphine",
+      "attempts": [
+        {
+          "image": "npc05-try1.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "No changes needed \u2014 the portrait satisfies all criteria: a single head-and-shoulders figure facing the viewer, long black hair, glowing violet eyes, purple hooded cloak with silver-trimmed hood and a glowing rune emblem, calm/mysterious expression, clean anime cel-shaded line art, plain light background, no text or watermarks, and no visible deformities."
+        }
+      ],
+      "kept": "npc05-try1.png"
+    },
+    "npc06": {
+      "name": "Tomas",
+      "attempts": [
+        {
+          "image": "npc06-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Expression mismatch: the record describes a \"kind wrinkled smile\", but the portrait shows a closed, neutral-to-stern mouth with slightly furrowed brows, reading as grumpy/serious rather than kindly smiling."
+          ],
+          "fix": "Keep everything else (composition, beard, staff, robe, plain background, anime style) and regenerate with a warmer expression. Update the prompt to something like: \"anime portrait, elderly village elder, long white tied beard, wooden gnarled staff beside shoulder, yellow robe with brown sash, plain light gray background, cel shading, clean line art, warm gentle smile, kind wrinkled face, soft friendly eyes, slight smile with raised cheeks\". Emphasize \"smiling, warm, kind\" and avoid negative terms like \"stern\" or \"grumpy\" so the mouth curves upward and the eyes soften."
+        },
+        {
+          "image": "npc06-try2.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "No changes needed. The portrait satisfies all six criteria: a single elderly man shown head-and-shoulders facing the viewer; white hair, long white beard and mustache, wrinkled kind face, and a wooden staff beside him match the record; clean line art and cel shading in anime style; plain light gray background with no scenery; no text, signature, or watermark anywhere including corners; and no anatomical defects or merged objects."
+        }
+      ],
+      "kept": "npc06-try2.png"
+    },
+    "npc07": {
+      "name": "Mira",
+      "attempts": [
+        {
+          "image": "npc07-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing required item: the record says she is holding a coin pouch, but no pouch appears anywhere in the image \u2014 she is only holding two loose coins between her fingers.",
+            "The gold coin she holds up has a dark emblem/letter-like mark stamped on it, which reads as potential lettering or a logo (criterion 5 allows no text or logos anywhere)."
+          ],
+          "fix": "Regenerate with the prompt emphasizing: \"cat-eared girl holding a small leather coin pouch in her raised hand, pouch clearly visible and drawn as a tied drawstring bag with a few gold coins inside or spilling out; the coins themselves plain and unmarked, with no symbols, letters, or engravings; otherwise keep the same orange-haired cat-eared girl, round gold glasses, cheerful smile, orange outfit, plain light gray background, clean anime cel-shading.\""
+        },
+        {
+          "image": "npc07-try2.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing item from record: Mira should be holding a coin pouch (a small bag), but she is holding a loose pile/stack of gold coins instead \u2014 no pouch is visible.",
+            "Text-like symbols: the coins in her hand and the coin pendant on her necklace are marked with \"$\"-style glyphs, which read as letters/text; the portrait must contain no letters or symbols anywhere."
+          ],
+          "fix": "Update the prompt: have Mira hold a small brown leather drawstring coin pouch in her raised hand instead of a stack of loose gold coins (any spilled coins should be plain, with only simple embossed patterns \u2014 no letters, dollar signs, or other text-like symbols). Also change the coin pendant on her necklace to a plain unmarked coin or small charm, so no text-like symbols remain anywhere in the image."
+        },
+        {
+          "image": "npc07-try3.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Wrong held item: the record says she is holding a coin pouch, but she is holding a single gold coin in her raised hand instead.",
+            "Text/logo violation: she wears a necklace with a '$' dollar-sign pendant \u2014 a text symbol/logo, which is not allowed anywhere in the image.",
+            "Mangled/merged object: a medal-like pendant hangs deformed at the center of her chest, looking like a stray object fused into her clothing rather than a deliberate accessory.",
+            "Small floating gold flecks/dashes near her hair and shoulder are stray artifacts that read as debris, not a clean portrait element."
+          ],
+          "fix": "Regenerate with: 'cat-eared girl with orange hair, round glasses, cheerful smile, holding a small brown leather coin pouch (drawstring pouch) in her raised hand, simple blouse, plain light gray background, anime style, clean line art, cel shading'. Explicitly remove: the dollar-sign necklace, the dangling medal/badge on her chest, the floating coin flecks, and any coin in her hand."
+        }
+      ],
+      "kept": null
+    },
+    "npc08": {
+      "name": "Reyes",
+      "attempts": [
+        {
+          "image": "npc08-try1.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "N/A"
+        }
+      ],
+      "kept": "npc08-try1.png"
+    },
+    "npc09": {
+      "name": "Pip",
+      "attempts": [
+        {
+          "image": "npc09-try1.png"
+        }
+      ],
+      "kept": null
+    },
+    "npc10": {
+      "name": "Zephyr",
+      "attempts": [],
+      "kept": null
+    }
+  }
+}

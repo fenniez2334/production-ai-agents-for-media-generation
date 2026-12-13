@@ -1,0 +1,108 @@
+{
+  "run_at": "2026-12-13T02:19:17-06:00",
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "gpu": "gpu-l40s-a 1gpu-8vcpu-32gb (preemptible)",
+  "size": "512x512",
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "agent_models": [
+    "zai-org/GLM-5.3-Flash",
+    "nvidia/Nemotron-3.5-Super-VL"
+  ],
+  "max_attempts": 3,
+  "wall_s": 505.9,
+  "endpoint_billed_s": 441.2,
+  "price_per_hour_usd": 0.81,
+  "endpoint_cost_usd": 0.0993,
+  "median_generation_s": 2.35,
+  "llm_usage": "RunUsage(cache_read_tokens=40192, details={'prompt_cache_hit_tokens': 40192, 'prompt_cache_miss_tokens': 35400, 'reasoning_tokens': 7631}, input_tokens=75592, output_reasoning_tokens=7631, output_tokens=10514, requests=31, tool_calls=22)",
+  "error": null,
+  "characters": {
+    "npc04": {
+      "name": "Brom",
+      "attempts": [
+        {
+          "image": "npc04-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "The beard is a large flowing red beard but it is not braided \u2014 the record specifies a 'braided red beard', and no braid structure is visible anywhere in the beard.",
+            "The apron has no soot stains: it reads as a clean blue-grey garment, while the record calls for a 'soot-stained apron' (no dark smudges or ash marks are visible)."
+          ],
+          "fix": "Update the prompt to: \"Anime-style head-and-shoulders portrait of a burly dwarf blacksmith with a long red beard woven into thick visible braids, grumpy frown, goggles strapped on his forehead, soot-stained dark grey/blacksmith apron with black smudges and ash marks, plain light grey background, clean line art, cel shading, no text.\" Keep everything else as is."
+        },
+        {
+          "image": "npc04-try2.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing required clothing: the record specifies a soot-stained blacksmith apron, but the character is wearing a dark armoured vest with metal shoulder pauldrons instead \u2014 no apron is visible.",
+            "Style mismatch: the image is drawn in a bold western comic / heavy-ink style with thick outlines, hatched shading and paint splatters, rather than the required anime style with clean line art and cel shading.",
+            "Ink splatter marks are scattered around the figure and in the background, which breaks the plain, clean background requirement and reads as visual defects."
+          ],
+          "fix": "Regenerate with a prompt emphasizing the missing details and the right art style: \"anime-style character portrait of a burly dwarf blacksmith, head and shoulders, facing viewer, braided red beard, goggles on forehead, grumpy frown, wearing a soot-stained leather blacksmith apron over his shoulders and chest, clean line art, flat cel shading, plain light background, no splatter or texture effects, no text.\""
+        },
+        {
+          "image": "npc04-try3.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing feature: the record specifies a 'braided' red beard, but the beard in the image is a plain bushy/beehive-style beard with no visible braids, plaits, or ties (no bands, rings, or woven strands). Red colour and overall shape are otherwise fine.",
+            "Minor (not blocking): style is very chibi/mascot cartoon rather than typical anime, though it does meet the defined requirement of clean line art and flat cel shading with no photorealism or 3D rendering \u2014 acceptable as-is."
+          ],
+          "fix": "Keep everything else (composition, pose, colours, apron, goggles, frown, background) unchanged, and regenerate with the beard explicitly braided: e.g. \"long red beard woven into three thick braids with small metal rings/bands at the ends\". This should still read clearly as plaited strands rather than a bushy mass."
+        }
+      ],
+      "kept": null
+    },
+    "npc07": {
+      "name": "Mira",
+      "attempts": [
+        {
+          "image": "npc07-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "Missing required accessory: the record says Mira is holding a coin pouch, but she holds only a single small floating coin; no pouch (leather or otherwise) is visible anywhere in the image, and the cross-body strap has no bag/pouch attached."
+          ],
+          "fix": "Add the coin pouch: place a small brown leather coin pouch in her raised hand (with a few gold coins peeking out or spilling slightly), replacing the single floating coin. Keep everything else unchanged: orange cat-eared girl, orange wavy hair, round glasses, cheerful smile, plain light background, same anime cel-shaded style, no text."
+        },
+        {
+          "image": "npc07-try2.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "The portrait satisfies all six criteria: exactly one cat-eared girl shown head and shoulders facing the viewer; all record features are present and correct (cat ears, orange hair, round glasses, brown coin pouch with gold coins held in hand, cheerful open smile); clean anime line art with cel shading; plain light grey background with no scenery; no text, signature, or watermark anywhere including corners; and no visible defects \u2014 the face is well-formed with two correct eyes and the hand gripping the pouch has normal fingers."
+        }
+      ],
+      "kept": "npc07-try2.png"
+    },
+    "npc09": {
+      "name": "Pip",
+      "attempts": [
+        {
+          "image": "npc09-try1.png",
+          "verdict": "RETRY",
+          "problems": [
+            "The wooden tray is not held by her hands \u2014 it floats/embeds into her right shoulder and upper arm, merging into the body instead of being grasped.",
+            "Because the tray is stuck to her shoulder, neither hand is touching or gripping it, so the record's 'holding a wooden tray' is not properly depicted."
+          ],
+          "fix": "Regenerate with the tray held by hands rather than floating/embedded: e.g., \"young girl innkeeper, pink twin tails with green ties, grey apron over orange shirt, smiling energetically, holding a wooden tray with both hands in front of her chest, head-and-shoulders portrait, plain light grey background, anime line art and cel shading, no text.\""
+        },
+        {
+          "image": "npc09-try2.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "The portrait satisfies all six criteria: exactly one character framed from the head to the waist (close enough to head-and-shoulders, and the extra framing is needed to show the tray), facing the viewer. Every feature from the record is present \u2014 pink twin tails, a young girl's face with an energetic open smile, a beige apron over a white shirt, and a wooden tray held in both hands. The artwork is clean anime line art with cel shading, the background is plain light gray with no scenery, no text, watermark or frame appears anywhere (the small blue square on the apron strap reads as a clasp, not lettering), and there are no visible anatomical defects \u2014 hands grip the tray naturally with the right number of visible fingers."
+        }
+      ],
+      "kept": "npc09-try2.png"
+    },
+    "npc10": {
+      "name": "Zephyr",
+      "attempts": [
+        {
+          "image": "npc10-try1.png",
+          "verdict": "PASS",
+          "problems": [],
+          "fix": "No changes needed. The portrait satisfies all criteria: exactly one bard shown head-and-shoulders facing the viewer; teal hair with a low ponytail strand, feathered hat with teal/yellow feathers, a lute visible over his shoulder on its strap, and a relaxed smile all match the record; clean anime line art and cel shading; plain light grey background with no scenery or text; and the face and visible details are free of defects."
+        }
+      ],
+      "kept": "npc10-try1.png"
+    }
+  }
+}
