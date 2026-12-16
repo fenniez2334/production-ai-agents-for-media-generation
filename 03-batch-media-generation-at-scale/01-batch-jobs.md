@@ -1,4 +1,5 @@
 ---
+video_url: "https://youtu.be/2REWYwhNM9A"
 prev_url: ../02-multi-agent-media-workflows/04-judge-loop.md
 next_url: 02-spot-and-interruption.md
 ---

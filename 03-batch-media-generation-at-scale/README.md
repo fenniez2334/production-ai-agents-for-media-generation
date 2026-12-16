@@ -71,10 +71,10 @@ Lessons 3.1 and 3.2 open in live mode. Lessons 3.3 and 3.4 open on the free bund
 
 ## Lessons
 
-* [3.1 Batch Generation with Serverless Jobs](01-batch-jobs.md)
-* [3.2 Spot GPUs and Surviving Interruptions](02-spot-and-interruption.md)
-* [3.3 Reducing Media Generation Costs](03-optimizing-cost.md)
-* [3.4 Keeping Batch Runs Within Limits](04-run-limits.md)
+* [3.1 Batch Generation with Serverless Jobs](01-batch-jobs.md) · [Video](https://youtu.be/2REWYwhNM9A)
+* [3.2 Spot GPUs and Surviving Interruptions](02-spot-and-interruption.md) · [Video](https://youtu.be/TnQgeR1i8bo)
+* [3.3 Reducing Media Generation Costs](03-optimizing-cost.md) · [Video](https://youtu.be/MeqYnG0dGGE)
+* [3.4 Keeping Batch Runs Within Limits](04-run-limits.md) · [Video](https://youtu.be/ggbnwOyjosQ)
 
 ## Homework 3: Factory Scale Challenge
 

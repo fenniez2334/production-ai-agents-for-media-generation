@@ -1,4 +1,5 @@
 ---
+video_url: "https://youtu.be/TnQgeR1i8bo"
 prev_url: 01-batch-jobs.md
 next_url: 03-optimizing-cost.md
 ---
